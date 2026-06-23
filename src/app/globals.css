@@ -1,0 +1,102 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --ring: 199 210 254;
+  }
+
+  * {
+    @apply border-border;
+  }
+
+  html {
+    scroll-behavior: smooth;
+    -webkit-text-size-adjust: 100%;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    html {
+      scroll-behavior: auto;
+    }
+  }
+
+  body {
+    @apply bg-white text-ink antialiased;
+    font-feature-settings: "ss01", "cv01", "cv11";
+    text-rendering: optimizeLegibility;
+  }
+
+  ::selection {
+    @apply bg-accent/20 text-ink;
+  }
+
+  /* Heading anchor offset so anchors don't hide under sticky header */
+  :target {
+    scroll-margin-top: 6rem;
+  }
+}
+
+@layer components {
+  .container-tight {
+    @apply mx-auto w-full max-w-3xl px-5;
+  }
+
+  .eyebrow {
+    @apply font-mono text-[11px] uppercase tracking-[0.2em] text-muted;
+  }
+
+  .heading-display {
+    @apply font-sans font-semibold tracking-tightest text-ink;
+  }
+}
+
+/* ---------- MDX article prose ---------- */
+.prose-deskora {
+  @apply text-[1.0625rem] leading-[1.8] text-slate;
+}
+.prose-deskora h2 {
+  @apply heading-display mt-14 mb-4 scroll-mt-28 text-2xl;
+}
+.prose-deskora h3 {
+  @apply heading-display mt-10 mb-3 scroll-mt-28 text-xl;
+}
+.prose-deskora p {
+  @apply my-5;
+}
+.prose-deskora a {
+  @apply font-medium text-accent underline decoration-accent/30 underline-offset-4 hover:decoration-accent;
+}
+.prose-deskora ul {
+  @apply my-5 list-disc space-y-2 pl-6 marker:text-accent;
+}
+.prose-deskora ol {
+  @apply my-5 list-decimal space-y-2 pl-6 marker:text-muted;
+}
+.prose-deskora blockquote {
+  @apply my-7 rounded-r-xl border-l-2 border-accent bg-mist px-5 py-3 text-ink;
+}
+.prose-deskora code {
+  @apply rounded-md bg-mist px-1.5 py-0.5 font-mono text-[0.875em] text-ink;
+}
+.prose-deskora pre {
+  @apply my-6 overflow-x-auto rounded-2xl bg-ink p-5 text-sm text-white;
+}
+.prose-deskora pre code {
+  @apply bg-transparent p-0 text-white;
+}
+.prose-deskora img {
+  @apply my-8 rounded-2xl shadow-soft;
+}
+.prose-deskora hr {
+  @apply my-12 border-border;
+}
+.prose-deskora h2 a.anchor,
+.prose-deskora h3 a.anchor {
+  @apply ml-2 text-accent/0 transition-colors;
+}
+.prose-deskora h2:hover a.anchor,
+.prose-deskora h3:hover a.anchor {
+  @apply text-accent/60;
+}
